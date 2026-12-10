@@ -2,8 +2,6 @@
 # unidecode-rs - Unicode → ASCII transliteration faithful to Python
 
 [![CI](https://github.com/gmaOCR/unidecode-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/gmaOCR/unidecode-rs/actions/workflows/ci.yml)
-[![Crates.io](https://img.shields.io/crates/v/unidecode-rs.svg)](https://crates.io/crates/unidecode-rs)
-[![Docs](https://docs.rs/unidecode-rs/badge.svg)](https://docs.rs/unidecode-rs)
 [![Coverage](https://codecov.io/gh/gmaOCR/unidecode-rs/branch/master/graph/badge.svg)](https://codecov.io/gh/gmaOCR/unidecode-rs)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 [![Python Wheels](https://img.shields.io/badge/python-wheels-blue)](https://pypi.org/project/unidecode-pyo3)
@@ -46,9 +44,14 @@ fn main() {
 
 ## Install / build (Rust only)
 
+The crate is not published on crates.io: depend on this Git repository.
+Building it requires Python 3 with the `Unidecode` package (`pip install Unidecode`),
+because `build.rs` regenerates the transliteration tables from it (set `PYTHON` to pick the interpreter).
+
 ```bash
-cargo add unidecode-rs
-# or add manually in Cargo.toml then
+cargo add unidecode-rs --git https://github.com/gmaOCR/unidecode-rs --tag v0.2.1
+# or in Cargo.toml:
+# unidecode-rs = { git = "https://github.com/gmaOCR/unidecode-rs", tag = "v0.2.1" }
 cargo build
 ```
 
